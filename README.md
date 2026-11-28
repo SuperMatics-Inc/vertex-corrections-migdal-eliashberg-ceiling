@@ -1,4 +1,5 @@
 # Vertex corrections and the Migdal-Eliashberg ceiling: a geometric dichotomy between nested and curved Fermi surfaces
+Research record: [Vertex corrections and the Migdal-Eliashberg ceiling: a geometric dichotomy between nested and curved Fermi surfaces](https://supermatics.io/research/vertex-corrections-migdal-eliashberg-ceiling).
 
 Davis Rens  
 SuperMatics Inc.  

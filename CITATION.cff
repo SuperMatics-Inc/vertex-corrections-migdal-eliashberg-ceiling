@@ -10,6 +10,7 @@ authors:
     affiliation: SuperMatics Inc.
     orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24415572
+url: https://supermatics.io/research/vertex-corrections-migdal-eliashberg-ceiling
 repository-code: 'https://github.com/SuperMatics-Inc/vertex-corrections-migdal-eliashberg-ceiling'
 preferred-citation:
   type: article
