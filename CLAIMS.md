@@ -1,8 +1,8 @@
 # CLAIMS.md, readable revision of version 3.0.0
 
 Statement-to-record map for the readable manuscript. The manuscript is `paper/main.tex` (SHA-256
-`25bbbfd4e129828801fa7687f23258d5ddabf8cd01568fe45cb7f2bee63c21a8`, 113439 bytes) and its PDF is
-`paper/main.pdf` (SHA-256 `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a`, 320124 bytes,
+`682f0a4cb87f2cdec18ae00e7e4d7e4ccf85d452a0e85506381396435915e924`, 113606 bytes) and its PDF is
+`paper/main.pdf` (SHA-256 `8990d637de5e932f19fb2e7c0b1f2341b7747e65f45b043615de295b3c443123`, 320256 bytes,
 30 pages). For the earlier claim map, see the version 2 tag `v2.0.1`. The certificate record cited below is
 `records/R7-flat-sheet-certificate/`; the hash of each file in it is in [BUILD.md](BUILD.md#3-record-r7-unchanged).
 

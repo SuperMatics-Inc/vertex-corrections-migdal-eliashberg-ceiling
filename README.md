@@ -28,7 +28,7 @@ This repository accompanies the preprint *Vertex corrections and the Migdal-Elia
 
 The DOIs above identify the deposited version 3 manuscript and supplement, not the rebuilt PDF in this repository. Its title block links the deposit and the earlier version 2 records; the data-availability statement retains its original DOI references.
 
-The [readable PDF](paper/main.pdf) is 30 pages (320124 bytes), SHA-256 `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a`.
+The [readable PDF](paper/main.pdf) is 30 pages (320256 bytes), SHA-256 `8990d637de5e932f19fb2e7c0b1f2341b7747e65f45b043615de295b3c443123`.
 
 ## Mathematical scope
 
@@ -45,6 +45,8 @@ For the nested band, the computed static `2 k_F` charge diagnostic `rpa_2kF` ran
 Every result is a statement about the stated model. Bounds are on the linear onset `T_lin` (or, in the lattice record, on a pairing onset `T_pair`), never on a measured critical temperature, and no material is claimed to be a superconductor. The finite certificates are exact rational, interval, ball or padded binary64 calculations under the elementary-operation accuracy assumptions stated in the records; the analytic arguments are proved on paper.
 
 Open problems include intermediate `x` at `lambda >= 1/9` without spherical symmetry, existence of the normal branch without particle-hole symmetry, end-to-end certification at the grid sizes used for the padded-binary64 Rayleigh bounds, control of the Matsubara tail, the continuum and `m -> 0` limits, and degenerate tangencies or inflections.
+
+**Erratum to version 3 (intermediate-temperature open problem).** The small-`x` bound in Theorem D.4(2) controls the crossed form relative to `Q_0` under its hypotheses, on an existing sign-preserving branch with controlled widths and real shifts. This bound does not establish branch existence or a general scalar ceiling. General branch existence and the uncovered intermediate-`x` region remain open.
 
 ## Records
 

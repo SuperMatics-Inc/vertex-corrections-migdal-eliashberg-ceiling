@@ -6,9 +6,9 @@ Build record for the readable revision of *Vertex corrections and the Migdal-Eli
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `paper/main.tex` | 113439 | `25bbbfd4e129828801fa7687f23258d5ddabf8cd01568fe45cb7f2bee63c21a8` |
+| `paper/main.tex` | 113606 | `682f0a4cb87f2cdec18ae00e7e4d7e4ccf85d452a0e85506381396435915e924` |
 | `paper/refs.bib` | 7926 | `f2aa13aab7b9bd99b16a9abb7c5db8d6c97eeb70c6567939bf7fa2e6bdc983a2` |
-| `paper/main.pdf` | 320124 | `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a` |
+| `paper/main.pdf` | 320256 | `8990d637de5e932f19fb2e7c0b1f2341b7747e65f45b043615de295b3c443123` |
 
 The readable PDF is 30 pages; the PDF at `origin/main` before this revision was 31 pages.
 

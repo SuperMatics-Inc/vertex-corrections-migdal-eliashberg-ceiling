@@ -1,12 +1,14 @@
 # Readable revision
 
-Baseline: `origin/main` at `35b97a5ab3dbf86b9b46beba6ec7bf74a057a76e`. The 31-page baseline PDF becomes a 30-page `paper/main.pdf` (320124 bytes, SHA-256 `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a`). The rebuild uses Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`, the existing CI value. The readable PDF is not the PDF deposited under the version 3 DOI. Neither the deposit metadata nor records R0 to R7 were replaced.
+Baseline: `origin/main` at `35b97a5ab3dbf86b9b46beba6ec7bf74a057a76e` (31 pages). The second-review correction leaves the readable PDF at 30 pages. The new `paper/main.pdf` is 320256 bytes, SHA-256 `8990d637de5e932f19fb2e7c0b1f2341b7747e65f45b043615de295b3c443123`. The rebuild uses Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`, the existing CI value. The readable PDF is not the PDF deposited under the version 3 DOI. Neither the deposit metadata nor records R0 to R7 were replaced.
 
 - The Overview gives the geometric distinction and the limits of the finite certificate first. The comparison section adds the scoped results table, both figures, a proof sketch and an Organisation paragraph. The main text retains the scalar reference ceiling and the two-point certificate. Appendices A to D hold the model, local and spherical statements, the flat-sheet analysis and the curvature results. Appendices E to I hold the proofs, verification, lattice numerics, conclusions and open problems. The existing spherical grid is now Figure 3, in the main text.
 - Figure 1 (`paper/figures/strip-geometry.pdf`) compares locally parallel and crossing energy strips. It is a schematic of the sheet-decomposition and coarea-curvature arguments in `records/R6-flat-sheet/RIGOR.md`, with no fitted or measured numbers.
 - Figure 2 (`paper/figures/finite-crossing.pdf`) uses `lambda_me` and the certified Rayleigh lower endpoints from `[2b/6]` and `[5/6]` in `records/R7-flat-sheet-certificate/cert_default.log`. The symbols distinguish numerical estimates from certified lower bounds. No replay was needed. Both figures have 1122-pixel-wide PNG exports and a shared generator, `paper/figures/build_figures.py`.
 - Use `davisrens@gmail.com` for correspondence; the affiliation is unchanged and marked for confirmation at submission. The manuscript's supporting material and data availability section, including the AI and peer-review disclosure, is byte-identical to the baseline. Neither source has a separate funding, competing-interest or acknowledgment block. The README disclosure is unchanged as well.
 - The review fixes restore Theorem B.3's original scope sentence, make the curved result's trial sector and branch assumptions explicit, distinguish the two-program certificates from the auxiliary coarse-grid run, keep Table 2 outside the R6 paragraph, and align the reproduction commands with the pinned programs and CI. The static charge diagnostic establishes neither temperature ordering nor the ground state. The certificate, signed-form and overlap prose now describes the arguments directly; the underlying verification records and CI are unchanged.
+- The second review's blocking item corrects the open problem at `prob:intermediate`. Theorem D.4(2) and its hypotheses are unchanged. General branch existence and the uncovered intermediate-temperature region remain open. The separate, non-blocking wording suggestion for Proposition C.4 was outside the numbered fixes; Table 1 already gives the extrapolation powers explicitly. No figures or replay inputs changed.
+- The statement check passed; against the reviewed HEAD `f89dd3c99664603d691f3f227d757e279acae8f6`, the entire TeX source differs only in the clause documented below. All 30 pages were rendered at 2x; only pages 27 and 28 differ in pixels from the reviewed PDF. The layout inspection found no float-only pages, float splits within sentences, or figures in appendices. The build log has no overfull boxes, undefined references or citations, or badness 10000. The existing bibliography warning (badness 2662) and Fontconfig warning remain. No numerical replays were run because the statement correction did not change any computation, data or figure.
 
 ## Verbatim check
 
@@ -43,6 +45,19 @@ presentation = {
     'prob:lattice': [(rb'Section~\ref{sec:lattice}', rb'Appendix~\ref{sec:lattice}')],
 }
 
+intermediate_old = (
+    rb'Theorem~\ref{thm:curved} settles the small-$x$ end of this problem for strictly convex '
+    rb'surfaces and leaves the region $x>x_*$ with $\lambda\ge1/9$ and no rotational symmetry '
+    rb'untouched; that is now the quantitative core of the question.'
+)
+intermediate_new = (
+    rb'Under the hypotheses of Theorem~\ref{thm:curved}(2), the small-$x$ estimate bounds the '
+    rb'crossed form relative to $Q_0$ on an existing sign-preserving branch with controlled '
+    rb'widths and real shifts. It does not construct that branch or give a general scalar '
+    rb'ceiling. General branch existence and the uncovered intermediate-$x$ region above '
+    rb'$x_*$ at $\lambda\ge1/9$ without rotational symmetry remain open.'
+)
+
 
 a, b = blocks(old), blocks(new)
 assert len(a) == len(b) == 38 and a.keys() == b.keys()
@@ -57,11 +72,14 @@ for k, (_, body) in a.items():
         changes.append(k)
     elif k not in raw_identical:
         presentation_only.append(k)
-assert len(raw_identical) == 25
+assert len(raw_identical) == 24
 assert presentation_only == ['def:spherical', 'thm:V1', 'thm:V2',
                              'prop:flatcross', 'prob:tangency', 'prob:lattice']
 assert changes == ['thm:flat', 'def:cert', 'prop:sym', 'thm:C', 'rem:cdw',
-                   'thm:curved', 'prob:asymmetry']
+                   'thm:curved', 'prob:intermediate', 'prob:asymmetry']
+intermediate = a['prob:intermediate'][1]
+assert intermediate.count(intermediate_old) == 1
+assert intermediate.replace(intermediate_old, intermediate_new) == b['prob:intermediate'][1]
 
 def section(source, start, end):
     assert source.count(start) == 1
@@ -81,13 +99,13 @@ PY
 ```
 
 ```text
-Statements: 38; byte-identical: 25
+Statements: 38; byte-identical: 24
 Presentation only: def:spherical, thm:V1, thm:V2, prop:flatcross, prob:tangency, prob:lattice
-Statement corrections: thm:flat, def:cert, prop:sym, thm:C, rem:cdw, thm:curved, prob:asymmetry
+Statement corrections: thm:flat, def:cert, prop:sym, thm:C, rem:cdw, thm:curved, prob:intermediate, prob:asymmetry
 Manuscript availability and disclosure; README disclosure: byte-identical
 ```
 
-The checker compares raw statement bytes, without stripping labels or normalizing whitespace. Its only substitutions are the exact reference and typesetting exceptions above. The baseline `--` in the spherical case range is written `to`; two compound names and the asymmetry problem title use one hyphen. Section references become Appendix references without changing their labels.
+The checker compares raw statement bytes, without stripping labels or normalizing whitespace. The presentation substitutions are exact: the baseline `--` in the spherical case range is written `to`; two compound names and the asymmetry problem title use one hyphen. Section references become Appendix references without changing their labels. The new scope correction also has an exact replacement check.
 
 ## Statement corrections
 
@@ -129,3 +147,8 @@ Exact changed clauses are quoted in source notation. No estimate, certified endp
 
 - Old: `A value above one means that the random-phase resummation of the same interaction is unstable at $2k_F$, so a charge or Peierls instability competes with, and in the mean-field sense precedes, the pairing instability of the truncated equations. The normal branch is therefore not the physical ground state of that band, and this section is a statement about the equations and their ceiling, not about a material. What it does establish is the logical point:`
 - New: `A value above one indicates a charge or Peierls instability at $2k_F$ in the random-phase approximation for the same interaction. This diagnostic does not establish its ordering relative to pairing or determine the physical ground state. What this section does establish is the logical point:`
+
+### `prob:intermediate`, conditional small-temperature bound
+
+- Old: `Theorem~\ref{thm:curved} settles the small-$x$ end of this problem for strictly convex surfaces and leaves the region $x>x_*$ with $\lambda\ge1/9$ and no rotational symmetry untouched; that is now the quantitative core of the question.`
+- New: `Under the hypotheses of Theorem~\ref{thm:curved}(2), the small-$x$ estimate bounds the crossed form relative to $Q_0$ on an existing sign-preserving branch with controlled widths and real shifts. It does not construct that branch or give a general scalar ceiling. General branch existence and the uncovered intermediate-$x$ region above $x_*$ at $\lambda\ge1/9$ without rotational symmetry remain open.`
