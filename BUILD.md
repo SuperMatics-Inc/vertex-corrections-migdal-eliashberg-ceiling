@@ -6,9 +6,9 @@ Build record for the readable revision of *Vertex corrections and the Migdal-Eli
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `paper/main.tex` | 113606 | `682f0a4cb87f2cdec18ae00e7e4d7e4ccf85d452a0e85506381396435915e924` |
+| `paper/main.tex` | 113126 | `639b56a117bf44f287f75741fb8b4a0c04ad81fec0913c3552ab1bc0b8e682f4` |
 | `paper/refs.bib` | 7926 | `f2aa13aab7b9bd99b16a9abb7c5db8d6c97eeb70c6567939bf7fa2e6bdc983a2` |
-| `paper/main.pdf` | 320256 | `8990d637de5e932f19fb2e7c0b1f2341b7747e65f45b043615de295b3c443123` |
+| `paper/main.pdf` | 320283 | `ed8e421d6178247cbf0b7c37d5fe7ea6b86fa6a8a0e1c171fbc7592a75c4b45e` |
 
 The readable PDF is 30 pages; the PDF at `origin/main` before this revision was 31 pages.
 
@@ -61,7 +61,7 @@ The SHA-256 is for this Tectonic build; CI does not assert byte identity across 
 
 Two properties of the record to note before reading it. `CERT.md` is the working record of the computation and its runtime section names the memory guard that killed one launched run and the local temporary directory of that machine; the files are shipped unmodified because the reviewed numbers and their line references are pinned to these bytes. The record's review documents, superseded drafts and byte code are not part of it and are not in this tree.
 
-The certificate of the record runs in CI as its own job, on Python 3.13 with `mpmath==1.4.1`, `numpy==2.5.5`, `scipy==1.18.1`, `python-flint==0.9.0` and `gmpy2==2.3.2`. That job runs `python -B cert.py` at its default settings (both parameter sets, one process, about 77 s on the reference machine, 81 s when replayed for this release) and checks the printed certified bounds, then runs both self-tests of the second checker. The ten mutant runs (38 s to 52 s each on the reference machine), the 400-bit replays and the long second-checker runs at `N_k=8` and `N_k=24` are not rerun in CI; their captured logs are shipped above and their hashes are pinned both by the manifests and, for `cert_default.log` and `independent_nk24_m200_rerun.log`, by literal lines of the workflow.
+The certificate runs in CI as its own job, on Python 3.13 with `mpmath==1.4.1`, `numpy==2.5.5`, `scipy==1.18.1`, `python-flint==0.9.0` and `gmpy2==2.3.2`. The job runs `python -B cert.py` at its default settings (both parameter sets in one process), checks the printed certified bounds, and runs both self-tests of the second checker. The pinned receipt records about 77 s for the default run on the reference machine. The ten mutant runs (38 s to 52 s each on that machine), the 400-bit replays and the long second-checker runs at `N_k=8` and `N_k=24` are not rerun in CI. Their logs are pinned by both manifests, and the workflow also pins `cert_default.log` and `independent_nk24_m200_rerun.log` directly.
 
 ## 4. Historical diff: deposited version 3 against version 2
 
@@ -86,8 +86,8 @@ Nothing was withdrawn: every statement, label and number of version 2 is present
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `CLAIMS.md` | 10654 | `9483b44057ad5a48964805e7e47da89f7d09596f4629a048ecefd214545639a7` |
-| `README.md` | 20567 | `cd8151b89528b9ad5884c7aebd34392a42d8b2a2859ae36bc63ab8e9945001a6` |
+| `CLAIMS.md` | 14153 | `7a0a84d42b420645c06395d86e720f02e883a7c94d75d7991d25c7d52c7cf605` |
+| `README.md` | 21164 | `7a9e6aedd82a211a4a3928112a8ef224fa9bc0551a917a2e197e083213f35485` |
 
 `MANIFEST.sha256` pins every tracked file except the two manifests, and `ADMITTED.sha256` carries the same 161 entries in binary mode. `BUILD.md` is not listed here, because it cannot contain its own hash; the manifests pin it.
 
