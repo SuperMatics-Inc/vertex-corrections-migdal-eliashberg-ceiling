@@ -86,8 +86,8 @@ Nothing was withdrawn: every statement, label and number of version 2 is present
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `CLAIMS.md` | 10654 | `45fd2089d01c50cf1a2b83d7d01dc50a521953be6c36a94caec10fb24ed1bd74` |
-| `README.md` | 20160 | `f962d1a646978f64637efe0880189e6d5ad50b91d74e136fb87c3451bb497dac` |
+| `CLAIMS.md` | 10654 | `9483b44057ad5a48964805e7e47da89f7d09596f4629a048ecefd214545639a7` |
+| `README.md` | 20567 | `cd8151b89528b9ad5884c7aebd34392a42d8b2a2859ae36bc63ab8e9945001a6` |
 
 `MANIFEST.sha256` pins every tracked file except the two manifests, and `ADMITTED.sha256` carries the same 161 entries in binary mode. `BUILD.md` is not listed here, because it cannot contain its own hash; the manifests pin it.
 
