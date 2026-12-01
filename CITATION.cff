@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: Please cite the preprint and this software supplement.
+message: 'Please cite the deposited version 3 preprint and software supplement below. The 30-page readable manuscript in this repository is a separate build (318815 bytes; SHA-256 4b109dc63ef2534ceb2148930e07fe2396b0b67aa610e9f2e021a1e7fd283107). See BUILD.md.'
 type: software
 title: Replay and certificate records for vertex corrections and the Migdal-Eliashberg ceiling
 version: 3.0.0

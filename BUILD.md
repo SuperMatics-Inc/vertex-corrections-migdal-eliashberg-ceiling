@@ -1,38 +1,39 @@
-# BUILD.md, version 3.0.0
+# BUILD.md, readable revision of version 3.0.0
 
-Build record for the released version 3 of *Vertex corrections and the Migdal-Eliashberg ceiling: a geometric dichotomy between nested and curved Fermi surfaces*, tagged `v3.0.0` at the deposited tree. Every hash below is SHA-256 of the file bytes as released. `MANIFEST.sha256` pins the whole tree, `ADMITTED.sha256` the same bytes in the form accepted for release, and CI verifies both.
+Build record for the readable revision of *Vertex corrections and the Migdal-Eliashberg ceiling: a geometric dichotomy between nested and curved Fermi surfaces*. `MANIFEST.sha256` and `ADMITTED.sha256` pin the same tree bytes; CI verifies both. The deposited version 3 remains at tag `v3.0.0`.
 
 ## 1. Manuscript and paper record
 
 | File | Bytes | sha256 |
-|---|---|---|
-| `paper/main.tex` | 118647 | `9a4944297579fbdfdaa5590e59a0f7d06b504f7c729de60057fd7405c4401e41` |
-| `paper/refs.bib` | 7931 | `a1cbb440feaa4dadd979061789e552dc8bc33762dabc0b1ceea494a910077e07` |
-| `paper/main.pdf` | 299526 | `ee9f15012993dd2b445c85cc8e0f0cc3868d7ee240fbc013a752509af3ea60d6` |
+| :-- | :-- | :-- |
+| `paper/main.tex` | 113005 | `28b795cdacab5d031385d2b6017c1b8487a4b7d17298850875e7811245fb0bc3` |
+| `paper/refs.bib` | 7926 | `f2aa13aab7b9bd99b16a9abb7c5db8d6c97eeb70c6567939bf7fa2e6bdc983a2` |
+| `paper/main.pdf` | 318815 | `4b109dc63ef2534ceb2148930e07fe2396b0b67aa610e9f2e021a1e7fd283107` |
 
-Pages 31. The paper record `10.5281/zenodo.24415577` carries `main.pdf`; the sources travel in this repository.
+The readable PDF is 30 pages; the PDF at `origin/main` before this revision was 31 pages.
 
-The deposited manuscript is the reviewed text, byte for byte: no editorial byte was changed after review, and `refs.bib` is unchanged from version 2. The title block and the data-availability paragraph of the manuscript still name the version 2 records, `10.5281/zenodo.24410274` and `10.5281/zenodo.24410273`, because the PDF was not rebuilt for the release and the released bytes are the reviewed bytes. The current records of this version are `10.5281/zenodo.24415577` for the paper and `10.5281/zenodo.24415572` for the supplement; that is a metadata-only difference between the manuscript's DOI literals and the record identifiers, and it is recorded as such in the release ledger. The repository, the release notes, `CITATION.cff` and `README.md` carry the version 3 DOIs.
+The title block links the version 3 paper and supplement (`10.5281/zenodo.24415577`, `10.5281/zenodo.24415572`) and the earlier records. The data-availability paragraph is unchanged from the deposit and links version 2 (`10.5281/zenodo.24410274`, `10.5281/zenodo.24410273`). The revised PDF in this checkout has not been deposited under those DOIs.
 
 ## 2. How the PDF was built
 
 Toolchain: Tectonic 0.17.0, XeTeX engine, from the TeX Live bundle the tool downloads.
 
 ```sh
-rm -f main.aux main.bbl main.log main.blg main.out
-SOURCE_DATE_EPOCH=1795132800 tectonic -X compile --keep-logs main.tex
+cd paper
+mkdir -p ../_readable/build
+SOURCE_DATE_EPOCH=1795132800 tectonic -X compile main.tex --keep-logs --outdir ../_readable/build
 ```
 
-The build reports 31 pages, zero overfull boxes, zero undefined references and zero unresolved citations; the single recorded box warning is one underfull `\hbox` (badness 2662) on the closing line of the abstract, which does not affect the text. A second run of the identical command produced a byte-identical PDF, so the hash above is reproducible on this Tectonic build. `SOURCE_DATE_EPOCH` fixes the PDF timestamps.
+The build reports 30 pages, zero overfull boxes, zero undefined references and zero unresolved citations. BibTeX's first reference produces an underfull `\hbox` (badness 2662); there is no box with badness 10000. `SOURCE_DATE_EPOCH` fixes the PDF timestamps. The archive rebuild must produce the SHA-256 shown above.
 
-The PDF is not byte-reproducible across Tectonic versions or machines, so CI does not compare its hash. CI rebuilds the manuscript from `paper/main.tex`, fails on any overfull box, undefined reference or unresolved citation, and checks the text of the rebuilt PDF: the DOI links it carries, the repository URL, the byline, the peer-review sentence, the AI disclosure, and the absence of the banned tokens listed there.
+The SHA-256 is for this Tectonic build; CI does not assert byte identity across toolchains. CI rebuilds from `paper/main.tex`, fails on any overfull box, undefined reference or unresolved citation, and checks the rebuilt PDF for the version 2 DOI links, repository URL, byline, peer-review sentence, AI disclosure and prohibited tokens. To regenerate the two external figures, run `SOURCE_DATE_EPOCH=1795132800 python paper/figures/build_figures.py` from the repository root with Matplotlib installed. Figure 3, the spherical stability grid, is drawn in the manuscript with PGFPlots.
 
-## 3. New record R7
+## 3. Record R7 (unchanged)
 
-24 files, all byte-identical to the reviewed certificate record, which is the source of every number of Theorem 4.8 of the manuscript.
+24 files, all byte-identical to the reviewed certificate record, the source for Theorem 3.1 and its numerical comparison.
 
 | File | Bytes | sha256 |
-|---|---|---|
+| :-- | :-- | :-- |
 | `records/R7-flat-sheet-certificate/CERT.md` | 33327 | `5e761b02d9cd847332d2239e1f43a10232386ada984d630b8ce2960595a9fd6d` |
 | `records/R7-flat-sheet-certificate/RESULT.md` | 6235 | `9084d0aae887551d5454d213168d042a81adc9b439280059379027ec53c69d18` |
 | `records/R7-flat-sheet-certificate/cert.py` | 39945 | `7014e3c3190d0f43824c2abfeb618dc38a07c87efdbb5da0a08d218076e1230b` |
@@ -62,9 +63,9 @@ Two properties of the record to note before reading it. `CERT.md` is the working
 
 The certificate of the record runs in CI as its own job, on Python 3.13 with `mpmath==1.4.1`, `numpy==2.5.5`, `scipy==1.18.1`, `python-flint==0.9.0` and `gmpy2==2.3.2`. That job runs `python -B cert.py` at its default settings (both parameter sets, one process, about 77 s on the reference machine, 81 s when replayed for this release) and checks the printed certified bounds, then runs both self-tests of the second checker. The ten mutant runs (38 s to 52 s each on the reference machine), the 400-bit replays and the long second-checker runs at `N_k=8` and `N_k=24` are not rerun in CI; their captured logs are shipped above and their hashes are pinned both by the manifests and, for `cert_default.log` and `independent_nk24_m200_rerun.log`, by literal lines of the workflow.
 
-## 4. Diff against version 2
+## 4. Historical diff: deposited version 3 against version 2
 
-`paper/main.tex` differs from the released version 2 text in 21 hunks, 123 added and 17 removed lines:
+The following describes the deposited `v3.0.0` tree, not the readable manuscript. For changes since that deposit see [CHANGES-READABLE.md](CHANGES-READABLE.md). The deposited `paper/main.tex` differed from version 2 in 21 hunks, 123 added and 17 removed lines:
 
 1. The leading comment records the labels R0 to R7.
 2. The abstract adds the certification sentence and extends the "on the negative side" and "earlier results remain" sentences so that the certified finite-model statement is separated from the numerical and open continuum statements. No version 2 sentence is deleted.
@@ -79,15 +80,15 @@ Nothing was withdrawn: every statement, label and number of version 2 is present
 
 ## 5. Supplement archive
 
-`vertex-corrections-migdal-eliashberg-ceiling-replay.zip` in the supplementary record `10.5281/zenodo.24415572` is `git archive` of tag `v3.0.0`, so it holds the records R0 to R7 without review records and without superseded drafts. Its byte count and SHA-256 are recorded in the release receipt rather than here, because a file cannot contain the hash of the archive of the tree that contains it. CI verifies both manifests and runs every replay and the certificate job on exactly this tree before the archive is taken.
+`vertex-corrections-migdal-eliashberg-ceiling-replay.zip` in the supplementary record `10.5281/zenodo.24415572` is `git archive` of tag `v3.0.0`, so it holds the records R0 to R7 without review records and without superseded drafts. Its byte count and SHA-256 are recorded in the release receipt rather than in the archived tree itself. The readable revision does not replace that archive.
 
-## 6. Documents of the release
+## 6. Documents of the readable revision
 
 | File | Bytes | sha256 |
-|---|---|---|
-| `CLAIMS.md` | 11718 | `3bcc295190f12fd88de595c203c13a4e849a491cc7e1a8f95c420d10e2872729` |
-| `README.md` | 14072 | `8e568af76f8da5e4d48f58c977b3249b30552a1c1dce21050058f4ea57128ca7` |
+| :-- | :-- | :-- |
+| `CLAIMS.md` | 10470 | `c5439e6c72dcad7944dcb91e245cd5677dbfc7a54043abfc8a0b7d55bb111984` |
+| `README.md` | 18732 | `bbbfa653dfd89c2c367d87ef8711fccbeb3436507105d55aa8ef4b0c66e9cd04` |
 
-`MANIFEST.sha256` pins every tracked file except the two manifests, and `ADMITTED.sha256` carries the same 155 entries in binary-mode form. `BUILD.md` is not listed here, because it cannot contain its own hash; the manifest pins it.
+`MANIFEST.sha256` pins every tracked file except the two manifests, and `ADMITTED.sha256` carries the same 161 entries in binary mode. `BUILD.md` is not listed here, because it cannot contain its own hash; the manifests pin it.
 
 `SUPPLEMENT-ADDITIONS.md`, which lists the files of record R7 for the supplementary upload, is a custody note of the release and is not part of the tree; its hashes are in the release receipt.
