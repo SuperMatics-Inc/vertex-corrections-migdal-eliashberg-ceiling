@@ -6,9 +6,9 @@ Build record for the readable revision of *Vertex corrections and the Migdal-Eli
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `paper/main.tex` | 113005 | `28b795cdacab5d031385d2b6017c1b8487a4b7d17298850875e7811245fb0bc3` |
+| `paper/main.tex` | 113439 | `25bbbfd4e129828801fa7687f23258d5ddabf8cd01568fe45cb7f2bee63c21a8` |
 | `paper/refs.bib` | 7926 | `f2aa13aab7b9bd99b16a9abb7c5db8d6c97eeb70c6567939bf7fa2e6bdc983a2` |
-| `paper/main.pdf` | 318815 | `4b109dc63ef2534ceb2148930e07fe2396b0b67aa610e9f2e021a1e7fd283107` |
+| `paper/main.pdf` | 320124 | `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a` |
 
 The readable PDF is 30 pages; the PDF at `origin/main` before this revision was 31 pages.
 
@@ -24,7 +24,7 @@ mkdir -p ../_readable/build
 SOURCE_DATE_EPOCH=1795132800 tectonic -X compile main.tex --keep-logs --outdir ../_readable/build
 ```
 
-The build reports 30 pages, zero overfull boxes, zero undefined references and zero unresolved citations. BibTeX's first reference produces an underfull `\hbox` (badness 2662); there is no box with badness 10000. `SOURCE_DATE_EPOCH` fixes the PDF timestamps. The archive rebuild must produce the SHA-256 shown above.
+The built PDF has 30 pages. The log has no overfull boxes, undefined references, unresolved citations or boxes with badness 10000. The bibliography produces an underfull `\hbox` (badness 2662); the Windows toolchain also prints a Fontconfig warning. Figures 1, 2 and 3 appear on pages 2, 3 and 5, before Appendix A on page 6. Table 2 follows its introduction and precedes the R6 reproduction paragraph. `SOURCE_DATE_EPOCH` fixes the PDF timestamps. The archive rebuild must produce the SHA-256 shown above.
 
 The SHA-256 is for this Tectonic build; CI does not assert byte identity across toolchains. CI rebuilds from `paper/main.tex`, fails on any overfull box, undefined reference or unresolved citation, and checks the rebuilt PDF for the version 2 DOI links, repository URL, byline, peer-review sentence, AI disclosure and prohibited tokens. To regenerate the two external figures, run `SOURCE_DATE_EPOCH=1795132800 python paper/figures/build_figures.py` from the repository root with Matplotlib installed. Figure 3, the spherical stability grid, is drawn in the manuscript with PGFPlots.
 
@@ -86,8 +86,8 @@ Nothing was withdrawn: every statement, label and number of version 2 is present
 
 | File | Bytes | sha256 |
 | :-- | :-- | :-- |
-| `CLAIMS.md` | 10470 | `c5439e6c72dcad7944dcb91e245cd5677dbfc7a54043abfc8a0b7d55bb111984` |
-| `README.md` | 18732 | `bbbfa653dfd89c2c367d87ef8711fccbeb3436507105d55aa8ef4b0c66e9cd04` |
+| `CLAIMS.md` | 10654 | `45fd2089d01c50cf1a2b83d7d01dc50a521953be6c36a94caec10fb24ed1bd74` |
+| `README.md` | 20160 | `f962d1a646978f64637efe0880189e6d5ad50b91d74e136fb87c3451bb497dac` |
 
 `MANIFEST.sha256` pins every tracked file except the two manifests, and `ADMITTED.sha256` carries the same 161 entries in binary mode. `BUILD.md` is not listed here, because it cannot contain its own hash; the manifests pin it.
 

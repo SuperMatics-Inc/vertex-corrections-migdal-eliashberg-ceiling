@@ -1,11 +1,12 @@
 # Readable revision
 
-Baseline: `origin/main` at `35b97a5ab3dbf86b9b46beba6ec7bf74a057a76e`. The 31-page baseline PDF becomes a 30-page `paper/main.pdf` (318815 bytes, SHA-256 `4b109dc63ef2534ceb2148930e07fe2396b0b67aa610e9f2e021a1e7fd283107`). The rebuild uses Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`, the existing CI value. The readable PDF is not the PDF deposited under the version 3 DOI. Neither the deposit metadata nor records R0 to R7 were replaced.
+Baseline: `origin/main` at `35b97a5ab3dbf86b9b46beba6ec7bf74a057a76e`. The 31-page baseline PDF becomes a 30-page `paper/main.pdf` (320124 bytes, SHA-256 `f3ce4973817a85aff8aaab7e0052b48328b0213e874b721298c4bccfafde4d7a`). The rebuild uses Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`, the existing CI value. The readable PDF is not the PDF deposited under the version 3 DOI. Neither the deposit metadata nor records R0 to R7 were replaced.
 
 - The Overview gives the geometric distinction and the limits of the finite certificate first. The comparison section adds the scoped results table, both figures, a proof sketch and an Organisation paragraph. The main text retains the scalar reference ceiling and the two-point certificate. Appendices A to D hold the model, local and spherical statements, the flat-sheet analysis and the curvature results. Appendices E to I hold the proofs, verification, lattice numerics, conclusions and open problems. The existing spherical grid is now Figure 3, in the main text.
 - Figure 1 (`paper/figures/strip-geometry.pdf`) compares locally parallel and crossing energy strips. It is a schematic of the sheet-decomposition and coarea-curvature arguments in `records/R6-flat-sheet/RIGOR.md`, with no fitted or measured numbers.
 - Figure 2 (`paper/figures/finite-crossing.pdf`) uses `lambda_me` and the certified Rayleigh lower endpoints from `[2b/6]` and `[5/6]` in `records/R7-flat-sheet-certificate/cert_default.log`. The symbols distinguish numerical estimates from certified lower bounds. No replay was needed. Both figures have 1122-pixel-wide PNG exports and a shared generator, `paper/figures/build_figures.py`.
 - Use `davisrens@gmail.com` for correspondence; the affiliation is unchanged and marked for confirmation at submission. The manuscript's supporting material and data availability section, including the AI and peer-review disclosure, is byte-identical to the baseline. Neither source has a separate funding, competing-interest or acknowledgment block. The README disclosure is unchanged as well.
+- The review fixes restore Theorem B.3's original scope sentence, make the curved result's trial sector and branch assumptions explicit, distinguish the two-program certificates from the auxiliary coarse-grid run, keep Table 2 outside the R6 paragraph, and align the reproduction commands with the pinned programs and CI. The static charge diagnostic establishes neither temperature ordering nor the ground state. The certificate, signed-form and overlap prose now describes the arguments directly; the underlying verification records and CI are unchanged.
 
 ## Verbatim check
 
@@ -31,28 +32,62 @@ def blocks(source):
     return result
 
 
-def normalize(text):
-    text = re.sub(rb'\\label\{[^}]+\}', b'', text)
-    text = re.sub(rb'(?<=[A-Za-z])--(?=[A-Za-z])', b'-', text)
-    text = text.replace(b'(iii)--(iv)', b'(iii) and (iv)')
-    text = re.sub(rb'Section~(?=\\ref\{sec:(flat|lattice)\})', b'Appendix~', text)
-    return b' '.join(text.split())
+presentation = {
+    'def:spherical': [(b'(iii)--(iv)', b'(iii) to (iv)')],
+    'thm:V1': [(b'particle--hole-symmetric', b'particle-hole-symmetric')],
+    'thm:V2': [(rb'Section~\ref{sec:flat}', rb'Appendix~\ref{sec:flat}'),
+               (rb'Section~\ref{sec:curved}', rb'Appendix~\ref{sec:curved}')],
+    'prop:flatcross': [(b'Migdal--Eliashberg', b'Migdal-Eliashberg')],
+    'prob:asymmetry': [(b'particle--hole symmetry]', b'particle-hole symmetry]')],
+    'prob:tangency': [(rb'Section~\ref{sec:flat}', rb'Appendix~\ref{sec:flat}')],
+    'prob:lattice': [(rb'Section~\ref{sec:lattice}', rb'Appendix~\ref{sec:lattice}')],
+}
 
 
 a, b = blocks(old), blocks(new)
 assert len(a) == len(b) == 38 and a.keys() == b.keys()
 assert all(a[k][0] == b[k][0] for k in a)
-changes = [k for k in a if normalize(a[k][1]) != normalize(b[k][1])]
-assert changes == ['thm:V2', 'thm:flat', 'def:cert', 'prop:sym', 'thm:C', 'thm:curved', 'prob:asymmetry']
-start = rb'\section*{Supporting material and data availability}'
-assert old.split(start)[1].split(b'\n\n%')[0] == new.split(start)[1].split(b'\n\n%')[0]
-print('Statements:', len(a), '; byte-identical:', sum(a[k] == b[k] for k in a))
-print('Differences after normalization:', ', '.join(changes))
-print('Supporting material and data availability: byte-identical')
+raw_identical = [k for k in a if a[k] == b[k]]
+presentation_only, changes = [], []
+for k, (_, body) in a.items():
+    for before, after in presentation.get(k, ()):
+        assert body.count(before) == 1, (k, before)
+        body = body.replace(before, after)
+    if body != b[k][1]:
+        changes.append(k)
+    elif k not in raw_identical:
+        presentation_only.append(k)
+assert len(raw_identical) == 25
+assert presentation_only == ['def:spherical', 'thm:V1', 'thm:V2',
+                             'prop:flatcross', 'prob:tangency', 'prob:lattice']
+assert changes == ['thm:flat', 'def:cert', 'prop:sym', 'thm:C', 'rem:cdw',
+                   'thm:curved', 'prob:asymmetry']
+
+def section(source, start, end):
+    assert source.count(start) == 1
+    return source.split(start, 1)[1].split(end, 1)[0]
+
+available = rb'\section*{Supporting material and data availability}'
+assert section(old, available, b'\n\n%') == section(new, available, b'\n\n%')
+old_readme = subprocess.check_output(['git', '-C', str(Path.cwd()), 'show', 'origin/main:README.md'])
+new_readme = Path('README.md').read_bytes()
+disclosure = b'## Disclosure and review\r\n'
+assert section(old_readme, disclosure, b'\r\n## ') == section(new_readme, disclosure, b'\r\n## ')
+print(f'Statements: {len(a)}; byte-identical: {len(raw_identical)}')
+print('Presentation only:', ', '.join(presentation_only))
+print('Statement corrections:', ', '.join(changes))
+print('Manuscript availability and disclosure; README disclosure: byte-identical')
 PY
 ```
 
-Output: 38 matching labels and environment types, 26 byte-identical statements. After normalization, seven statements differ: `thm:V2`, `thm:flat`, `def:cert`, `prop:sym`, `thm:C`, `thm:curved`, `prob:asymmetry`. The other five raw differences are punctuation or appendix-reference changes only. Reference labels are symbolic and were preserved, so no renumbering substitution is needed. The supporting material and data availability text is byte-identical.
+```text
+Statements: 38; byte-identical: 25
+Presentation only: def:spherical, thm:V1, thm:V2, prop:flatcross, prob:tangency, prob:lattice
+Statement corrections: thm:flat, def:cert, prop:sym, thm:C, rem:cdw, thm:curved, prob:asymmetry
+Manuscript availability and disclosure; README disclosure: byte-identical
+```
+
+The checker compares raw statement bytes, without stripping labels or normalizing whitespace. Its only substitutions are the exact reference and typesetting exceptions above. The baseline `--` in the spherical case range is written `to`; two compound names and the asymmetry problem title use one hyphen. Section references become Appendix references without changing their labels.
 
 ## Statement corrections
 
@@ -66,6 +101,7 @@ Exact changed clauses are quoted in source notation. No estimate, certified endp
 - New: `Each sheet has measure $\dd k/(2\pi)=\frac12N_0\nu\,\dd y$, so $\frac{\tau K_j}{\nu^2 N_0}\frac{N_0\nu}{2}=\frac{K_j}{2\pi}$ and $\frac{\tau^2K_jK_l}{\nu^4 N_0^2}\big(\frac{N_0\nu}{2}\big)^2=\frac{K_jK_l}{4\pi^2}$.`
 - Old: `and for the bare propagator the summand equals $-i\operatorname{sgn}(w_{n-j})$.` New: `and for the bare propagator the integral divided by $\pi$ equals $-i\operatorname{sgn}(w_{n-j})$.`
 - Old: `$\tilde z_0(m,y)=(iw_m-y)^{-1}$`. New: `$\tilde z_0(r,y)=(iw_r-y)^{-1}$`, so the frequency index is not the phonon mass ratio.
+- The old normalization factors also appear in [`records/R6-flat-sheet/RIGOR.md:53`](records/R6-flat-sheet/RIGOR.md#L53). They are historical typos; the pinned record is unchanged.
 
 ### `def:cert`, array index and DOS
 
@@ -85,11 +121,11 @@ Exact changed clauses are quoted in source notation. No estimate, certified endp
 ### `thm:curved` and `prob:asymmetry`, scope of the fixed-radius obstruction
 
 - `thm:curved` old: `Both extra hypotheses are needed for a statement valid at every $x$: without a particle--hole-even density of states and a constant transfer, the bare rainbow shift $\operatorname{Re}\Sigma^{(0)}_{\mathrm{RB}}=\Theta(\nu A\vmax R\log(1/x))$ leaves every ball of fixed radius as $x\to0$, however small $AR$ is.`
-- `thm:curved` new: `This all-$x$ closure uses both extra hypotheses. For a general asymmetric density of states a bare rainbow shift of order $\nu A\vmax R\log(1/x)$ can take the map outside a ball of fixed radius in units of $\nu$ as $x\to0$.`
+- `thm:curved` new: `This all-$x$ closure uses both extra hypotheses. A bounded asymmetric effective density of states with a jump at the Fermi level can give a bare rainbow shift of order $\nu A\vmax R\log(1/x)$, outside a ball of fixed radius in units of $\nu$. That example does not establish logarithmic growth for smooth regular collars.`
 - `prob:asymmetry` old: `Existence of such a branch is proved only where $AR\le1/9$ with an even density of states and a constant transfer. Without those hypotheses the bare rainbow shift is of order $\nu\log(1/x)$ and the ball argument fails at every fixed radius, so a scale-invariant existence argument or an explicit small-$x$ construction is needed.`
-- `prob:asymmetry` new: `The all-$x$ existence argument under $AR\le1/9$ uses an even density of states and a constant transfer. With a general asymmetric density of states the bare rainbow shift can grow as $\nu\log(1/x)$, outside the fixed-radius ball in units of $\nu$. A scale-invariant existence argument or an explicit small-$x$ construction is needed.`
+- `prob:asymmetry` new: `The all-$x$ existence argument under $AR\le1/9$ uses an even density of states and a constant transfer. A bounded asymmetric effective density of states with a jump at the Fermi level can give a bare rainbow shift of order $\nu\log(1/x)$, outside the fixed-radius ball in units of $\nu$. For a constant transfer, the bare real integral on positive $\xi$ contains $-\xi[N(\xi)-N(-\xi)]/(\omega^2+\xi^2)$. On a smooth regular collar with odd part $O(\xi)$, this integral does not force a logarithm. The jump example neither constructs nor rules out a branch on smooth regular collars. A scale-invariant existence argument or an explicit small-$x$ construction is needed.`
 
-### `thm:V2`, editorial cross-reference
+### `rem:cdw`, scope of the charge diagnostic
 
-- Old: `The universal onset statement of the first version is not settled by this theorem; Section~\ref{sec:flat} and Section~\ref{sec:curved} replace it by the dichotomy stated in this version.`
-- New: `This theorem does not settle the universal onset question. See Appendices~\ref{sec:flat} and~\ref{sec:curved} for the geometric alternatives.`
+- Old: `A value above one means that the random-phase resummation of the same interaction is unstable at $2k_F$, so a charge or Peierls instability competes with, and in the mean-field sense precedes, the pairing instability of the truncated equations. The normal branch is therefore not the physical ground state of that band, and this section is a statement about the equations and their ceiling, not about a material. What it does establish is the logical point:`
+- New: `A value above one indicates a charge or Peierls instability at $2k_F$ in the random-phase approximation for the same interaction. This diagnostic does not establish its ordering relative to pairing or determine the physical ground state. What this section does establish is the logical point:`
